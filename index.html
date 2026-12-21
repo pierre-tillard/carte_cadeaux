@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartes cadeaux Le Soin</title>
+<meta name="theme-color" content="#F7F3EE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cartes cadeaux">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F7F3EE;--ink:#1a1a1a;--mute:#4a4a4a;--line:#d9d2c8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Josefin Sans',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:440px;margin:0 auto;padding:16px 24px 40px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;height:44px}
+.back{width:44px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;padding:0}
+.back[hidden]{display:flex;visibility:hidden}
+.count{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--mute)}
+.bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.bar span{height:2px;background:var(--line)}.bar span.on{background:var(--ink)}
+.logo{width:132px;align-self:center;margin-top:22px;mix-blend-mode:multiply}
+h1{margin:30px 0 0;font:italic 300 34px/1.1 'Cormorant Garamond',serif}
+.recap{margin:16px 0 0;font-size:14px;letter-spacing:1px;color:var(--mute);min-height:21px}
+.opts{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.opt{height:64px;border:1px solid var(--ink);background:transparent;font-size:14px;letter-spacing:3px;text-transform:uppercase}
+.opt.sel{background:var(--ink);color:var(--bg)}
+</style>
+<main>
+<div class="top">
+<button class="back" id="back" aria-label="Retour" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span class="count" id="count">Étape 1 sur 4</span>
+<span style="width:44px"></span>
+</div>
+<div class="bar" id="bar"><span class="on"></span><span></span><span></span><span></span></div>
+<img class="logo" id="logo" src="logo.png" alt="Le Soin by Anne-Eva">
+
+<section id="s1">
+<h1>Langue de la carte</h1>
+<div class="opts" id="o1"></div>
+</section>
+<section id="s2" hidden>
+<h1>Type de soin</h1>
+<p class="recap" id="r2"></p>
+<div class="opts" id="o2"></div>
+</section>
+<section id="s3" hidden>
+<h1>Durée du soin</h1>
+<p class="recap" id="r3"></p>
+<div class="opts" id="o3"></div>
+</section>
+
+<style>
+#s4 h1{margin-top:26px;font-size:30px}
+.card{margin-top:18px;width:100%;aspect-ratio:210/99;display:block;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.08);-webkit-touch-callout:default}
+.tip{margin:8px 0 0;font-size:13px;color:var(--mute);text-align:center}
+.fields{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.f{display:flex;flex-direction:column;gap:4px}
+.f label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mute)}
+.f input{height:46px;border:0;border-bottom:1px solid #8a8580;border-radius:0;background:transparent;font:italic 300 24px 'Cormorant Garamond',serif;color:var(--ink);padding:0}
+.f input::placeholder{color:#8a8580}
+.acts{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.btn{height:54px;border:1px solid var(--ink);background:transparent;font-size:13px;letter-spacing:3px;text-transform:uppercase}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.5;cursor:wait}
+.msg{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--mute);text-align:center;min-height:21px}
+.again{display:block;margin:6px auto 0;height:44px;border:0;background:none;color:var(--mute);font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
+</style>
+<section id="s4" hidden>
+<h1>Votre carte</h1>
+<p class="recap" id="r4"></p>
+<img class="card" id="card" alt="Aperçu de la carte cadeau">
+<p class="tip">Appui long sur la carte pour l’envoyer en image.</p>
+<form class="fields" id="form">
+<div class="f"><label for="to">Offert à</label><input id="to" autocomplete="off" placeholder="Prénom et nom"></div>
+<div class="f"><label for="from">De la part de</label><input id="from" autocomplete="off" placeholder="Prénom"></div>
+</form>
+<div class="acts">
+<button class="btn main" id="share">Partager la carte</button>
+<button class="btn" id="pdf">Télécharger le PDF</button>
+</div>
+<p class="msg" id="msg" role="status"></p>
+<button class="again" id="again">Nouvelle carte</button>
+</section>
+</main>
+<canvas id="cv" width="2480" height="1169" hidden></canvas>
+
+<script src="jspdf.umd.min.js"></script>
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const TITLES = {
+  fr: { visage: { 60: 'Soin du visage d’une heure', 90: 'Soin du visage d’une heure et demie', 120: 'Soin du visage de deux heures' },
+        perso:  { 60: 'Soin personnalisé d’une heure', 90: 'Soin personnalisé d’une heure et demie', 120: 'Soin personnalisé de deux heures' } },
+  en: { visage: { 60: '60-minute facial', 90: '90-minute facial', 120: 'Two-hour facial' },
+        perso:  { 60: '60-minute bespoke treatment', 90: '90-minute bespoke treatment', 120: 'Two-hour bespoke treatment' } }
+};
+const LABELS = {
+  fr: { card: 'Carte cadeau', to: 'Offert à', from: 'De la part de', appt: 'Sur rendez-vous' },
+  en: { card: 'Gift card', to: 'To', from: 'From', appt: 'By appointment' }
+};
+const LANGS = [['fr', 'Français'], ['en', 'English']];
+const SOINS = [['visage', 'Soin du visage'], ['perso', 'Soin personnalisé']];
+const DUREES = [['60', '1 h'], ['90', '1 h 30'], ['120', '2 h']];
+const name = (list, k) => (list.find((x) => x[0] === k) || [])[1] || '';
+
+let S = { step: 1, lang: null, soin: null, duree: null, to: '', from: '' };
+
+function opts(el, list, cur, key, next) {
+  el.innerHTML = '';
+  for (const [k, label] of list) {
+    const b = document.createElement('button');
+    b.className = 'opt' + (cur === k ? ' sel' : '');
+    b.textContent = label;
+    b.onclick = () => { S[key] = k; S.step = next; render(); };
+    el.appendChild(b);
+  }
+}
+
+function render() {
+  for (let i = 1; i <= 4; i++) $('s' + i).hidden = S.step !== i;
+  $('back').hidden = S.step === 1;
+  $('count').textContent = 'Étape ' + S.step + ' sur 4';
+  [...$('bar').children].forEach((s, i) => s.classList.toggle('on', i < S.step));
+  const recap = [name(LANGS, S.lang), name(SOINS, S.soin), S.step > 3 ? name(DUREES, S.duree) : ''].filter(Boolean).join(' · ');
+  $('r2').textContent = $('r3').textContent = $('r4').textContent = recap;
+  if (S.step === 1) opts($('o1'), LANGS, S.lang, 'lang', 2);
+  if (S.step === 2) opts($('o2'), SOINS, S.soin, 'soin', 3);
+  if (S.step === 3) opts($('o3'), DUREES, S.duree, 'duree', 4);
+  if (S.step === 4) { $('to').value = S.to; $('from').value = S.from; $('msg').textContent = ''; draw(); }
+  window.scrollTo(0, 0);
+}
+
+/* ---------- card drawing, in the 1000 × 471 design space ---------- */
+const cv = $('cv'), ctx = cv.getContext('2d');
+const K = cv.width / 1000;
+const logo = $('logo');
+
+function spaced(text, x, y, ls) {
+  let cx = x;
+  for (const ch of text) { ctx.fillText(ch, cx, y); cx += ctx.measureText(ch).width + ls; }
+  return cx;
+}
+function spacedW(text, ls) { let w = 0; for (const ch of text) w += ctx.measureText(ch).width + ls; return w; }
+
+function wrapTitle(text, max) {
+  if (ctx.measureText(text).width <= max) return [text];
+  const w = text.split(' ');
+  let best = null;
+  for (let i = 1; i < w.length; i++) {
+    const a = w.slice(0, i).join(' '), b = w.slice(i).join(' ');
+    const m = Math.max(ctx.measureText(a).width, ctx.measureText(b).width);
+    if (m <= max && (!best || m < best[0])) best = [m, [a, b]];
+  }
+  return best ? best[1] : [text];
+}
+
+function draw() {
+  const L = LABELS[S.lang || 'fr'];
+  const title = (TITLES[S.lang || 'fr'][S.soin || 'visage'] || {})[S.duree || '60'] || '';
+  ctx.setTransform(K, 0, 0, K, 0, 0);
+  ctx.fillStyle = '#F7F3EE'; ctx.fillRect(0, 0, 1000, 471);
+  ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 1;
+  ctx.strokeRect(22.5, 22.5, 955, 426);
+  ctx.beginPath(); ctx.moveTo(402.5, 22.5); ctx.lineTo(402.5, 448.5); ctx.stroke();
+  if (logo.complete && logo.naturalWidth) {
+    const lw = 280, lh = lw * logo.naturalHeight / logo.naturalWidth;
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.drawImage(logo, 212 - lw / 2, 235.5 - lh / 2, lw, lh);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  const x0 = 455, x1 = 925, y0 = 75, y1 = 405;
+  ctx.fillStyle = '#1a1a1a'; ctx.textBaseline = 'alphabetic';
+  // header
+  ctx.font = '400 12px "Josefin Sans"';
+  spaced(L.card.toUpperCase(), x0, y0 + 11, 6);
+  ctx.font = 'italic 300 36px "Cormorant Garamond"';
+  const lines = wrapTitle(title, x1 - x0);
+  const tTop = y0 + 14.4 + 26;
+  lines.forEach((t, i) => ctx.fillText(t, x0, tTop + 30 + i * 39.6));
+  const headH = 14.4 + 26 + lines.length * 39.6;
+  // footer
+  const footH = 39.6;
+  const fieldsH = 36 * 2 + 30;
+  const gap = ((y1 - y0) - headH - fieldsH - footH) / 2;
+  let fy = y0 + headH + gap;
+  for (const [lab, val] of [[L.to, S.to], [L.from, S.from]]) {
+    ctx.fillStyle = '#1a1a1a';
+    ctx.font = '300 13px "Josefin Sans"';
+    ctx.fillText(lab, x0, fy + 24);
+    ctx.font = 'italic 300 24px "Cormorant Garamond"';
+    let v = val.trim();
+    while (v && ctx.measureText(v).width > (x1 - x0 - 124)) v = v.slice(0, -1);
+    ctx.fillText(v, x0 + 124, fy + 24);
+    ctx.beginPath(); ctx.moveTo(x0, fy + 35.5); ctx.lineTo(x1, fy + 35.5); ctx.stroke();
+    fy += 36 + 30;
+  }
+  ctx.fillStyle = '#4a4a4a';
+  ctx.font = '400 11px "Josefin Sans"';
+  spaced('135 BOULEVARD HAUSSMANN · 75008 PARIS', x0, y1 - 22, 1.5);
+  const e = spaced((L.appt + ' · 06 64 23 89 32 · ').toUpperCase(), x0, y1 - 2, 1.5);
+  spaced('hello@anne-eva.com', e, y1 - 2, 1.5);
+  queuePreview();
+}
+
+let pt = 0;
+function queuePreview() {
+  clearTimeout(pt);
+  pt = setTimeout(() => { $('card').src = cv.toDataURL('image/jpeg', 0.92); }, 120);
+}
+
+/* ---------- saving ---------- */
+const fileBase = () => {
+  const n = (S.to || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 -]/g, '').trim();
+  return (S.lang === 'en' ? 'Gift card' : 'Carte cadeau') + (n ? ' - ' + n : '');
+};
+// Everything up to navigator.share stays synchronous: iOS only allows
+// sharing straight from the tap.
+function makePdf() {
+  draw(); clearTimeout(pt);
+  const pdf = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: [99, 210] });
+  pdf.addImage(cv.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 99);
+  return new File([pdf.output('blob')], fileBase() + '.pdf', { type: 'application/pdf' });
+}
+
+function download(file) {
+  const url = URL.createObjectURL(file);
+  const a = document.createElement('a');
+  a.href = url; a.download = file.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+function share() {
+  const msg = $('msg'); msg.textContent = '';
+  if (!window.jspdf) { msg.textContent = 'Le PDF n’a pas pu se préparer. Rechargez la page et réessayez.'; return; }
+  const file = makePdf();
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    navigator.share({ files: [file], title: file.name.replace('.pdf', '') }).catch((err) => {
+      if (err && err.name !== 'AbortError') { download(file); msg.textContent = 'Partage impossible : le PDF a été téléchargé.'; }
+    });
+  } else {
+    download(file);
+    msg.textContent = 'Ce navigateur ne permet pas le partage direct : le PDF a été téléchargé.';
+  }
+}
+
+$('share').onclick = share;
+$('pdf').onclick = () => {
+  $('msg').textContent = '';
+  if (!window.jspdf) { $('msg').textContent = 'Le PDF n’a pas pu se préparer. Rechargez la page et réessayez.'; return; }
+  download(makePdf());
+};
+$('back').onclick = () => { S.step = Math.max(1, S.step - 1); render(); };
+$('again').onclick = () => { S = { step: 1, lang: null, soin: null, duree: null, to: '', from: '' }; render(); };
+$('form').addEventListener('submit', (e) => e.preventDefault());
+$('to').addEventListener('input', (e) => { S.to = e.target.value; draw(); });
+$('from').addEventListener('input', (e) => { S.from = e.target.value; draw(); });
+
+render();
+const fonts = ['italic 300 36px "Cormorant Garamond"', '300 13px "Josefin Sans"', '400 12px "Josefin Sans"'];
+Promise.all(fonts.map((f) => document.fonts.load(f))).catch(() => {}).then(() => { if (S.step === 4) draw(); });
+if (!logo.complete) logo.addEventListener('load', () => { if (S.step === 4) draw(); });
+}
+</script>
+</body>
+</html>
